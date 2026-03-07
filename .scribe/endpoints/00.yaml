@@ -1,0 +1,238 @@
+name: 'Authentication Management'
+description: |-
+
+  User registration, login, profile ebong logout handle korar API.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/register
+    metadata:
+      custom: []
+      groupName: 'Authentication Management'
+      groupDescription: |-
+
+        User registration, login, profile ebong logout handle korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        User Registration
+        * Notun account toiri korun. Mobile number mandatory ebong email optional.
+      description: '* @unauthenticated'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'User-er purno naam.'
+        required: true
+        example: 'Md Enzamamul Haque'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'User-er active mobile number (Unique).'
+        required: true
+        example: '01712345678'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'User-er email address (Optional, Unique).'
+        required: false
+        example: shiplu@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Minimum 8 characters.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      password_confirmation:
+        custom: []
+        name: password_confirmation
+        description: 'Password-er sathe mil thakte hobe.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: 'Md Enzamamul Haque'
+      phone: '01712345678'
+      email: shiplu@example.com
+      password: password123
+      password_confirmation: password123
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/login
+    metadata:
+      custom: []
+      groupName: 'Authentication Management'
+      groupDescription: |-
+
+        User registration, login, profile ebong logout handle korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        User Login
+        * Login ID (Email ba Phone) ebong Password diye system-e login korun.
+      description: '* @unauthenticated'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      login_id:
+        custom: []
+        name: login_id
+        description: 'User-er registered Email ba Phone number.'
+        required: true
+        example: '01712345678'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'User-er account password.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      login_id: '01712345678'
+      password: password123
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/profile
+    metadata:
+      custom: []
+      groupName: 'Authentication Management'
+      groupDescription: |-
+
+        User registration, login, profile ebong logout handle korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Get User Profile
+        * Authenticated user-er purno details dekhabe.
+      description: '* @authenticated'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/logout
+    metadata:
+      custom: []
+      groupName: 'Authentication Management'
+      groupDescription: |-
+
+        User registration, login, profile ebong logout handle korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        User Logout
+        * Current session-er token delete kore logout korun.
+      description: '* @authenticated'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

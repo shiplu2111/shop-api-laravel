@@ -1,0 +1,235 @@
+name: 'Admin Customer Management'
+description: |-
+
+  Admin panel theke customer-der list dekha, details check kora ebong status (active, banned, inactive) update korar API.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/customers
+    metadata:
+      custom: []
+      groupName: 'Admin Customer Management'
+      groupDescription: |-
+
+        Admin panel theke customer-der list dekha, details check kora ebong status (active, banned, inactive) update korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Display a listing of customers.'
+      description: |-
+        * System-e thaka shob customer-der list dekhabe (Pagination shoho).
+        * @queryParam page int Documentation-er jonno page number. Example: 1
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Ek page-e koyta record thakbe.'
+        required: false
+        example: 10
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      per_page: 10
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/admin/customers/{user_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin Customer Management'
+      groupDescription: |-
+
+        Admin panel theke customer-der list dekha, details check kora ebong status (active, banned, inactive) update korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Display the specified customer.'
+      description: |-
+        * Specific ekjon customer-er purno details dekhabe ID-r maddhome.
+        * @urlParam user int required User-er ID. Example: 5
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/admin/customers/{user_id}/status'
+    metadata:
+      custom: []
+      groupName: 'Admin Customer Management'
+      groupDescription: |-
+
+        Admin panel theke customer-der list dekha, details check kora ebong status (active, banned, inactive) update korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update customer status.'
+      description: |-
+        * Admin panel theke customer-ke active, inactive ba banned mark kora jabe.
+        * @urlParam user int required User-er ID. Example: 5
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      status:
+        custom: []
+        name: status
+        description: 'User-er notun status (active, inactive, banned).'
+        required: true
+        example: banned
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      reason:
+        custom: []
+        name: reason
+        description: 'User-ke keno ban ba inactive kora hoyeche tar karon (Optional).'
+        required: false
+        example: 'Violation of terms.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      status: banned
+      reason: 'Violation of terms.'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/customers/{user_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin Customer Management'
+      groupDescription: |-
+
+        Admin panel theke customer-der list dekha, details check kora ebong status (active, banned, inactive) update korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Remove the customer.'
+      description: |-
+        * Customer-ke system theke permanently delete kora.
+        * @urlParam user int required User-er ID. Example: 5
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 16
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

@@ -1,0 +1,317 @@
+name: 'Admin Role Management'
+description: |-
+
+  Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/roles
+    metadata:
+      custom: []
+      groupName: 'Admin Role Management'
+      groupDescription: |-
+
+        Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Display a listing of roles.'
+      description: '* System-e thaka shob roles ebong tader permissions dekhabe.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/admin/roles
+    metadata:
+      custom: []
+      groupName: 'Admin Role Management'
+      groupDescription: |-
+
+        Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Store a newly created role.'
+      description: '* Notun role toiri kora ebong permission assign korar jonno.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Role-er naam (Unique).'
+        required: true
+        example: Manager
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      permissions:
+        custom: []
+        name: permissions
+        description: 'Role-er jonno permissions-er list.'
+        required: false
+        example:
+          - edit-users
+          - delete-posts
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: Manager
+      permissions:
+        - edit-users
+        - delete-posts
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/admin/roles/{id}'
+    metadata:
+      custom: []
+      groupName: 'Admin Role Management'
+      groupDescription: |-
+
+        Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Display the specified role.'
+      description: '* Specific role ID diye details ebong assigned permissions dekhabe.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the role.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      role:
+        custom: []
+        name: role
+        description: 'Role ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 16
+      role: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"message":"Unauthenticated."}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+      - PATCH
+    uri: 'api/v1/admin/roles/{id}'
+    metadata:
+      custom: []
+      groupName: 'Admin Role Management'
+      groupDescription: |-
+
+        Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update the specified role.'
+      description: '* Role-er naam ba permissions list update korar jonno.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the role.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      role:
+        custom: []
+        name: role
+        description: 'Role ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 16
+      role: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Role-er naam (Unique).'
+        required: true
+        example: Manager
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      permissions:
+        custom: []
+        name: permissions
+        description: 'Role-er jonno permissions-er list.'
+        required: false
+        example:
+          - edit-users
+          - delete-posts
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: Manager
+      permissions:
+        - edit-users
+        - delete-posts
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/roles/{id}'
+    metadata:
+      custom: []
+      groupName: 'Admin Role Management'
+      groupDescription: |-
+
+        Admin panel theke system roles (Super Admin, Editor, etc.) create, update ebong delete korar API.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Remove the specified role.'
+      description: '* System theke role delete kora. Note: Role-e user thakle delete hobe na.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the role.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      role:
+        custom: []
+        name: role
+        description: 'Role ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: architecto
+      role: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
